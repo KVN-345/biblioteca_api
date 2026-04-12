@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Biblioteca Personal</title>
+</head>
+<body>
+    <h1>Mis Libros</h1>
+    <ul>
+        {% for book in books %}
+            <li>{{ book.title }} - {{ book.author }}
+                <a href="{{ url_for('delete_book', book_id=book.id) }}">Eliminar</a>
+            </li>
+        {% endfor %}
+    </ul>
+    <form method="POST" action="{{ url_for('add_book') }}">
+        <input type="text" name="title" placeholder="Título" required>
+        <input type="text" name="author" placeholder="Autor" required>
+        <button type="submit">Agregar</button>
+    </form>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul>
+          {% for category, message in messages %}
+            <li>{{ category }}: {{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+</body>
+</html>
